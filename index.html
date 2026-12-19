@@ -2,384 +2,330 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abdulrahman Hamad | Surveying Engineer & Geospatial Developer</title>
-<meta name="description" content="Surveying engineer and geospatial developer in Riyadh. GIS, remote sensing, .NET and web mapping projects.">
-<meta property="og:title" content="Abdulrahman Hamad | Surveying Engineer & Geospatial Developer">
-<meta property="og:description" content="I measure the ground, then build the software that makes sense of it.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 4 28 26H4z' fill='none' stroke='%23E8C48A' stroke-width='3'/><circle cx='16' cy='19' r='2.5' fill='%23E2553B'/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdulrahman Hamad</title>
+<meta name="claude:search" content="Interactive portfolio site of Abdulrahman Hamad, surveying engineer and geospatial developer. The visitor looks through a drawn total station, sights five prisms in a desert at dusk and closes a traverse; the page adjusts the survey and shows the misclosure, and each station is a project. Also known as the closed traverse portfolio, survey game, CV site.">
+<meta name="description" content="Surveying engineer in Riyadh who builds geospatial software. Run a real closed traverse through my projects.">
+<meta property="og:title" content="Abdulrahman Hamad, surveying engineer">
+<meta property="og:description" content="This portfolio is a survey, and you run it: sight five prisms, close the traverse, see your precision.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232a1530%22/%3E%3Cpath d=%22M32 12 54 50H10z%22 fill=%22none%22 stroke=%22%23e79a5b%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0E2A33;        /* deep petrol: night field sheet */
-  --ink-2:#123540;
-  --contour:#2C5862;
-  --sand:#E8C48A;       /* Najd desert, index contours */
-  --paper:#EAF1EE;
-  --muted:#93B3B0;
-  --marker:#E2553B;     /* benchmark red, used sparingly */
-  --rule:rgba(147,179,176,.22);
-  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  color-scheme:dark;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));background:var(--ink)}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:2px}
-img{max-width:100%}
-
-/* ---------- top bar ---------- */
-.bar{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top,0px);
-  background:linear-gradient(var(--ink) 30%,rgba(14,42,51,0));}
-.bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-stretch:115%;letter-spacing:.01em}
-.mark svg{flex:none}
-.nav{display:flex;gap:26px;font-size:15px}
-.nav a{text-decoration:none;color:var(--muted);transition:color .15s}
-.nav a:hover{color:var(--paper)}
-@media (max-width:720px){.nav{display:none}}
-
-/* ---------- hero: the contour sheet ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;cursor:crosshair}
-#topo{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(14,42,51,.15) 0%,rgba(14,42,51,0) 40%,rgba(14,42,51,.85) 82%,var(--ink) 100%)}
-.hero-in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:0 24px 9vh}
-.hero h1{margin:0;font-weight:800;font-stretch:125%;line-height:.92;letter-spacing:-.01em;
-  font-size:clamp(46px,9.2vw,132px);max-width:11ch}
-.hero p.lede{margin:28px 0 0;max-width:34ch;font-size:clamp(19px,2.1vw,25px);line-height:1.4;font-weight:400;color:var(--paper)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font:600 15px/1 var(--sans);text-decoration:none;border-radius:999px;transition:background .15s,color .15s}
-.btn-solid{background:var(--sand);color:var(--ink)}
-.btn-solid:hover{background:#F3D6A6}
-.btn-line{border:1px solid var(--rule);color:var(--paper);background:rgba(14,42,51,.5)}
-.btn-line:hover{border-color:var(--sand)}
-
-.readout{position:absolute;z-index:3;right:24px;bottom:9vh;font:400 13px/1.7 var(--mono);color:var(--muted);
-  text-align:right;background:rgba(14,42,51,.72);padding:12px 14px;border-left:2px solid var(--sand);min-width:220px}
-.readout b{color:var(--paper);font-weight:500}
-@media (max-width:900px){.readout{position:relative;right:auto;bottom:auto;text-align:left;margin-top:30px;display:inline-block}}
-.cross{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;transition:opacity .2s}
-.cross::before,.cross::after{content:"";position:absolute;background:var(--sand)}
-.cross::before{left:16px;top:0;width:2px;height:34px}
-.cross::after{top:16px;left:0;height:2px;width:34px}
-.hero:hover .cross{opacity:1}
-
-/* ---------- sheet sections ---------- */
-main{position:relative;z-index:2}
-.sheet{max-width:1180px;margin:0 auto;padding:110px 24px 0;display:grid;grid-template-columns:240px 1fr;gap:48px}
-.sheet>h2{margin:0;font-weight:700;font-stretch:112%;font-size:28px;line-height:1.15;position:sticky;top:96px;align-self:start}
-.sheet>h2 small{display:block;margin-top:10px;font:400 15px/1.5 var(--sans);font-stretch:100%;color:var(--muted);max-width:22ch}
-@media (max-width:820px){.sheet{grid-template-columns:1fr;gap:26px;padding-top:80px}.sheet>h2{position:static}}
-
-.about p{margin:0 0 18px;max-width:62ch;font-size:19px}
-.about p:first-child{font-size:clamp(22px,2.4vw,28px);line-height:1.38;font-weight:500;max-width:30ch}
-
-/* legend: skills as a map legend */
-.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
-.legend>div{padding:22px 24px 24px 0;border-bottom:1px solid var(--rule)}
-.legend>div:nth-child(odd){padding-right:32px;border-right:1px solid var(--rule)}
-.legend>div:nth-child(even){padding-left:32px}
-.legend h3{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:18px;font-weight:650}
-.legend p{margin:0;color:var(--muted);font-size:16px}
-@media (max-width:640px){.legend{grid-template-columns:1fr}.legend>div:nth-child(n){padding:20px 0;border-right:0}}
-
-/* projects */
-.projects{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.project{display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding:30px 0;border-bottom:1px solid var(--rule)}
-.project h3{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:700;font-stretch:110%;line-height:1.2}
-.project .desc{grid-column:1;margin:4px 0 0;max-width:60ch;color:var(--paper)}
-.project .stack{grid-column:1;margin:10px 0 0;color:var(--muted);font-size:15px}
-.project .side{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
-.status{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.status.live::before{background:var(--sand)}
-.links{display:flex;gap:16px;font-size:15px;font-weight:600}
-.links a{text-decoration:none;border-bottom:1px solid var(--sand);padding-bottom:2px}
-.links a:hover{color:var(--sand)}
-@media (max-width:640px){.project{grid-template-columns:1fr}.project .side{grid-column:1;grid-row:auto;align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;gap:18px;margin-top:12px}}
-
-/* experience: traverse line */
-.traverse{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
-.traverse::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;border-left:2px dashed var(--contour)}
-.traverse li{position:relative;padding:0 0 36px}
-.traverse li:last-child{padding-bottom:0}
-.traverse li::before{content:"";position:absolute;left:-30px;top:6px;width:0;height:0;
-  border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--contour)}
-.traverse li:first-child::before{border-bottom-color:var(--marker)}
-.traverse h3{margin:0;font-size:20px;font-weight:650}
-.traverse .meta{margin:2px 0 8px;color:var(--muted);font-size:15px}
-.traverse p{margin:0;max-width:60ch}
-
-/* certifications */
-.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.certs li{padding:16px 0;border-bottom:1px solid var(--rule)}
-.certs strong{display:block;font-weight:600}
-.certs span{color:var(--muted);font-size:15px}
-@media (max-width:640px){.certs{grid-template-columns:1fr}}
-
-/* footer: survey plan title block */
-footer{max-width:1180px;margin:130px auto 0;padding:0 24px 60px}
-.title-block{display:grid;grid-template-columns:2fr 1fr 1fr;border:1px solid var(--muted)}
-.title-block>div{padding:18px 20px;border-right:1px solid var(--rule)}
-.title-block>div:last-child{border-right:0}
-.title-block .cap{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.title-block .big{font-size:clamp(24px,3vw,36px);font-weight:800;font-stretch:120%;line-height:1.05}
-.title-block .row2{grid-column:1 / -1;border-top:1px solid var(--rule);border-right:0;display:flex;flex-wrap:wrap;gap:12px 36px}
-.title-block a{text-decoration:none;border-bottom:1px solid var(--sand)}
-.title-block a:hover{color:var(--sand)}
-.mono{font-family:var(--mono);font-size:14px}
-@media (max-width:720px){.title-block{grid-template-columns:1fr 1fr}.title-block>div:first-child{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--rule)}}
-.fine{margin-top:18px;color:var(--muted);font-size:14px}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f22);--ink:light-dark(#2a1530,#f6ebe4);--soft:light-dark(#6a5570,#c3aebf);--line:light-dark(#d9cdd9,#4a3350);--hot:light-dark(#cf2f14,#ff7a55);--deep:#2a1530;--sand:#e79a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}
+h3{font-size:24px;line-height:1.15;font-weight:800}
+a{color:var(--hot);text-underline-offset:3px}
+.mono{font-family:"Overpass Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+button{font:600 16px Overpass,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #ff4a26;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="bar">
-  <div class="bar-in">
-    <a class="mark" href="#top" aria-label="Abdulrahman Hamad, home">
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 26H4z" fill="none" stroke="#E8C48A" stroke-width="3"/><circle cx="16" cy="19" r="2.5" fill="#E2553B"/></svg>
-      A. Hamad
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-    </nav>
-  </div>
+<style>
+.hero{position:relative;background:#6c3550;color:#fff;overflow:hidden;padding:0 max(5vw,16px)}
+.hero>svg.land{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;justify-content:flex-end;padding-top:8px}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px 56px;align-items:start;padding-top:clamp(10px,3vw,44px)}
+h1{font-size:clamp(34px,5.2vw,62px);line-height:1.02;font-weight:800;text-wrap:balance}
+.lead{font-size:clamp(17px,1.7vw,21px);line-height:1.45;max-width:34ch;margin-top:14px}
+.task{margin-top:22px;max-width:40ch}
+.task a{color:#fff}
+.inst{position:relative;width:min(100%,400px);margin-inline:auto;padding-bottom:110px}
+.legs{position:absolute;left:-12%;width:124%;bottom:0;height:150px}
+.body{position:relative;background:linear-gradient(100deg,#fbf7f2 62%,#d8c9cb 62.2%);border-radius:46px 46px 20px 20px;padding:20px 18px 16px;box-shadow:inset 0 3px 0 #fff,0 14px 0 #a89399}
+.body::before{content:"";position:absolute;left:27%;right:27%;top:-20px;height:32px;border:11px solid #e8401c;border-bottom:0;border-radius:18px 18px 0 0}
+.lens{position:relative;width:min(100%,300px);aspect-ratio:1;margin:auto;border-radius:50%;background:#1d0f22;padding:12px;box-shadow:0 0 0 5px #57405c,0 6px 0 5px #2a1530}
+.lens canvas{width:100%;height:100%;border-radius:50%;display:block;touch-action:none;cursor:grab}
+.lens canvas:active{cursor:grabbing}
+.fix{min-height:26px;margin:16px 4px 8px;color:#2a1530;font-size:15px;line-height:1.35;font-weight:600;text-align:center}
+.fix a{color:#b9270e}
+.lcd{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;background:#c9d8c2;color:#1b2a1c;border-radius:8px;padding:10px 12px;border:3px solid #57405c}
+.lcd dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:15px;line-height:1.5}.lcd dd{text-align:right;white-space:nowrap}
+.lcd svg{width:92px;height:88px}
+.keys{display:grid;grid-template-columns:repeat(4,44px) minmax(0,1fr);gap:7px;margin-top:12px}
+.keys button{height:48px;border:0;border-radius:9px;background:#2a1530;color:#fff;padding:0}
+.keys button:active{transform:translateY(2px)}
+.keys #shoot{background:#e03a16;font-weight:800;font-size:17px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);padding-top:4px}.task{margin-top:10px}.lead{margin-top:8px}.two>div:last-child{margin-top:22px}nav{justify-content:space-between;gap:0 12px;padding-top:0}}
+@media(max-width:600px){h1{font-size:clamp(27px,8.1vw,38px)}.lead{font-size:16px;max-width:none}.task{font-size:16px;margin-top:8px}.more{display:none}.lens{width:min(100%,262px)}.body{padding-top:16px}.fix{margin-top:12px;margin-bottom:6px}.keys{margin-top:9px}.body{display:flex;flex-direction:column}.lcd{order:2;margin-top:10px}}
+</style>
+<header class="hero" id="top">
+<svg class="land" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#43285f"/><stop offset=".62" stop-color="#b4475a"/><stop offset="1" stop-color="#d9703f"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1400v800H0z"/>
+<circle cx="500" cy="530" r="74" fill="#ffc277"/>
+<path fill="#a4475c" d="M0 560l120-8 60-34h210l40 30 190 8 70-44h260l70 46 380-10v260H0z"/>
+<path fill="#7d3554" d="M0 610l90-4 34-64h230l22 40 64 8 30 34 260 6 60-58 40-8h250l30 60 290-6v200H0z"/>
+<path fill="#5c2749" d="M124 542h230l22 40 64 8 30 34-120-2-40-34-96-2-40 30-84-10zM830 558l250-2 30 60-130 4-30-36-90 2z"/>
+<path fill="#4a1f3f" d="M0 668q260-40 520-14t520-6 360 10v142H0z"/>
+<path fill="#35163a" d="M0 742q300-46 640-16t760-12v86H0z"/>
+<g id="poles"></g>
+</svg>
+<div class="in">
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#sheet">Survey sheet</a><a href="#work">Experience</a><a href="#contact">Contact</a></nav>
+<div class="two">
+<div>
+<h1>Abdulrahman Hamad</h1>
+<p class="lead">Surveying engineer in Riyadh. I measure the ground, then build the software that makes sense of it.</p>
+<p class="task"><b>This portfolio is a survey, and you're running it.</b> Centre each prism and press Measure. <span class="more">Five sights take you round my projects and back to the start, and the page will tell you how well you closed. </span><a href="#projects">Or just read the projects</a>.</p>
+</div>
+<div>
+<div class="inst">
+<svg class="legs" viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#57405c" d="M180 0h140v34H180z"/><path fill="#e7a24f" d="M190 30h26L50 150H6zM284 30h26l184 120h-44z"/><path fill="#b9733a" d="M190 30h10L24 150H6zM284 30h10l170 120h-14zM236 30h28l8 120h-44z"/></svg>
+<div class="body">
+<div class="lens"><canvas id="eye" tabindex="0" role="img" aria-label="Telescope view. Drag, or use the arrow keys, to centre the prism on the crosshair. Enter measures."></canvas></div>
+<p class="fix" id="msg" aria-live="polite">Drag the view until the prism sits on the crosshair.</p>
+<div class="lcd"><dl class="mono"><dt id="k1">Sight</dt><dd id="v1">1 of 5</dd><dt id="k2">HR</dt><dd id="v2"></dd><dt id="k3">HD</dt><dd id="v3"></dd></dl><svg id="mini" viewBox="0 0 92 88" aria-hidden="true"></svg></div>
+<div class="keys"><button id="L" aria-label="Turn left slightly"><svg viewBox="0 0 20 20" width="20" height="20" style="transform:rotate(180deg);vertical-align:middle" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></button><button id="R" aria-label="Turn right slightly"><svg viewBox="0 0 20 20" width="20" height="20" style="transform:rotate(0deg);vertical-align:middle" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></button><button id="U" aria-label="Tilt up slightly"><svg viewBox="0 0 20 20" width="20" height="20" style="transform:rotate(270deg);vertical-align:middle" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></button><button id="D" aria-label="Tilt down slightly"><svg viewBox="0 0 20 20" width="20" height="20" style="transform:rotate(90deg);vertical-align:middle" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></button><button id="shoot">Measure</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </header>
 
-<section class="hero" id="top" aria-label="Introduction">
-  <canvas id="topo" aria-hidden="true"></canvas>
-  <div class="cross" id="cross" aria-hidden="true"></div>
-  <div class="hero-in">
-    <h1>Abdulrahman Hamad</h1>
-    <p class="lede">Surveying engineer and geospatial developer. I measure the ground, then build the software that makes sense of it.</p>
-    <div class="hero-cta">
-      <a class="btn btn-solid" href="#projects">See my projects</a>
-      <a class="btn btn-line" href="mailto:wadaln3ma@gmail.com">Email me</a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/wadaln3ma">LinkedIn</a>
-    </div>
-    <div class="readout" id="readout" aria-live="off">
-      <div>N <b id="lat">24.71360°</b>&nbsp; E <b id="lon">46.67530°</b></div>
-      <div>Elev <b id="elev">612</b> m&nbsp; Riyadh</div>
-    </div>
-  </div>
-</section>
+<style>
+#sheet .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px 56px;align-items:center}
+#verdict{margin-top:14px;max-width:56ch}
+#plan{width:100%;aspect-ratio:1.18;display:block}
+#plan text{font:600 15px Overpass,sans-serif;fill:var(--ink)}
+.figs{margin-top:26px}.figs div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:9px 0}.figs dt{color:var(--soft)}.figs dd{font-size:21px;font-weight:600;white-space:nowrap}.figs .big dd{font-size:clamp(38px,5vw,60px);line-height:1;color:var(--hot)}.figs .big{align-items:center;padding:14px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.acts button{min-height:46px;padding:0 18px;border-radius:9px;border:2px solid var(--ink);background:none;color:var(--ink)}.acts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto;margin-top:34px}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:right;font-weight:600;color:var(--soft);padding:6px 10px;border-bottom:2px solid var(--ink)}td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;padding:10px 0}pre{overflow-x:auto;background:var(--deep);color:#f6ebe4;padding:18px;border-radius:10px;font-size:14px;line-height:1.5;margin:0}
+.note{color:var(--soft);font-size:15px;margin-top:12px;max-width:70ch}
+@media(max-width:860px){#sheet .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#plan text{font-size:21px}}
+</style>
+<section class="band" id="sheet"><div class="in">
+<div class="top">
+<svg id="plan" viewBox="0 0 590 500" role="img" aria-label="Plan of the five-station traverse"></svg>
+<div>
+<h2 id="vh">No survey closes perfectly</h2>
+<p id="verdict"></p>
+<dl class="figs"><div class="big"><dt>Precision</dt><dd class="mono" id="f1"></dd></div><div><dt>Angular misclosure</dt><dd class="mono" id="f2"></dd></div><div><dt>Linear misclosure</dt><dd class="mono" id="f3"></dd></div><div><dt>Distance walked</dt><dd class="mono" id="f4"></dd></div></dl>
+<div class="acts"><button id="obs" aria-pressed="true">As observed</button><button id="adj" aria-pressed="false">Adjusted</button><button id="again">Survey it again</button></div>
+</div></div>
+<div class="scroll"><table class="mono"><thead><tr><th>Station</th><th>Angle right</th><th>Correction</th><th>Distance</th><th>Easting</th><th>Northing</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">The site and its coordinates are invented. Your pointing errors are real: each one is read from where the crosshair sat when you pressed Measure. Distances carry the 2 mm + 2 ppm scatter of an ordinary instrument.</p>
+<details><summary>Read the function that adjusted it</summary><pre class="mono" id="code" tabindex="0"></pre></details>
+</div></section>
 
-<main>
-  <section class="sheet" id="about">
-    <h2>About</h2>
-    <div class="about">
-      <p>I work between the total station and the code editor, and I don't treat them as two separate jobs.</p>
-      <p>I'm a registered surveying engineer with the Saudi Council of Engineers and a certified Project Management Professional (PMP), based in Riyadh. My field work covers topographic, cadastral and engineering surveys with GNSS/RTK, total stations and UAVs.</p>
-      <p>On the software side I build web GIS applications, spatial databases and remote sensing workflows, and I'm currently completing Microsoft's .NET full-stack developer certificate to bring C# and ASP.NET Core into that toolkit.</p>
-    </div>
-  </section>
+<style>
+#projects{background:var(--deep);color:#f6ebe4}
+#projects a{color:#ff9468}
+.st{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,280px);gap:10px 40px;padding:34px 0;border-top:1px solid #573b5d;scroll-margin-top:10px}
+.st:first-child{margin-top:30px}
+.st svg{width:92px;height:92px}.st h3{font-size:clamp(25px,2.8vw,34px)}.st p{margin-top:10px;max-width:60ch}
+.st .side{font-size:16px;color:#d6c2d2}.st .side b{display:block;color:#fff;font-size:18px}.st .side span{display:block;margin-top:6px}.st .side a{display:inline-block;padding:8px 14px 8px 0}
+.next{margin-top:8px;padding-top:26px;border-top:1px solid #573b5d;color:#d6c2d2}.next b{color:#fff}
+@media(max-width:860px){.st{grid-template-columns:64px minmax(0,1fr);gap:8px 16px}.st svg{width:60px;height:60px}.st .side{grid-column:2}}
+</style>
+<section class="band" id="projects"><div class="in"><h2>Five stations, five projects</h2><ol id="list"></ol><p class="next"><b>Now building:</b> TerraTrack, live fleet tracking on a map with ASP.NET Core, SignalR and PostGIS. <a href="https://github.com/wadaln3ma/terratrack">Design and roadmap</a></p></div></section>
 
-  <section class="sheet" id="skills">
-    <h2>Skills<small>Read it like a map legend.</small></h2>
-    <div class="legend">
-      <div>
-        <h3><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 1 17 15H1z" fill="none" stroke="#E2553B" stroke-width="2"/></svg>Surveying</h3>
-        <p>GNSS/RTK, total stations, UAV photogrammetry, Civil 3D surfaces and corridors, Trimble Business Center, Agisoft Metashape</p>
-      </div>
-      <div>
-        <h3><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 12c4-6 8 2 16-8M1 15c5-5 9 1 16-6" fill="none" stroke="#E8C48A" stroke-width="2"/></svg>GIS and spatial data</h3>
-        <p>ArcGIS Pro, QGIS, PostGIS, GeoServer, GDAL/OGR, spatial SQL, coordinate reference systems</p>
-      </div>
-      <div>
-        <h3><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="7" height="6" fill="#2C5862"/><rect x="10" y="1" width="7" height="6" fill="#E8C48A"/><rect x="1" y="9" width="7" height="6" fill="#E8C48A"/><rect x="10" y="9" width="7" height="6" fill="#2C5862"/></svg>Remote sensing</h3>
-        <p>Sentinel-2, Landsat, NDVI and spectral indices, change detection, raster analysis with rasterio</p>
-      </div>
-      <div>
-        <h3><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M6 3 1 8l5 5M12 3l5 5-5 5" fill="none" stroke="#93B3B0" stroke-width="2"/></svg>Software</h3>
-        <p>C#, ASP.NET Core, Blazor, Python (geopandas), TypeScript, React, Next.js, Node.js, MapLibre, Leaflet</p>
-      </div>
-    </div>
-  </section>
+<style>
+#work .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px;margin-top:34px}
+#work li{padding:13px 0;border-top:1px solid var(--line)}#work li b{display:block}#work li span{color:var(--soft)}
+#work h3{margin-bottom:14px}
+@media(max-width:760px){#work .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="in"><h2>Field first, software second</h2><div class="g" id="cv"></div></div></section>
 
-  <section class="sheet" id="projects">
-    <h2>Projects<small>Built on public and open data.</small></h2>
-    <ul class="projects" id="project-list"></ul>
-  </section>
-
-  <section class="sheet" id="experience">
-    <h2>Experience</h2>
-    <ol class="traverse">
-      <li>
-        <h3>Surveying Engineer, Alqotr</h3>
-        <div class="meta">Riyadh, June 2024 to present</div>
-        <p>Topographic, cadastral and engineering surveys for government and infrastructure clients, from field data collection to final deliverables.</p>
-      </li>
-      <li>
-        <h3>Surveying Engineer, Brooj Al-Omran Consulting Engineering</h3>
-        <div class="meta">Makkah</div>
-        <p>Survey and mapping work for consulting engineering projects.</p>
-      </li>
-      <li>
-        <h3>Surveying Engineer, Al-Jammar International Contracting</h3>
-        <div class="meta">Al-Ahsa</div>
-        <p>Construction surveying, setting out and quantity surveys on contracting projects.</p>
-      </li>
-      <li>
-        <h3>Surveyor, Sudan Survey Authority</h3>
-        <div class="meta">Sudan</div>
-        <p>National surveying and mapping work.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="sheet" id="certs">
-    <h2>Credentials</h2>
-    <ul class="certs">
-      <li><strong>Project Management Professional (PMP)</strong><span>Project Management Institute</span></li>
-      <li><strong>Registered Surveying Engineer</strong><span>Saudi Council of Engineers</span></li>
-      <li><strong>.NET Full-Stack Developer</strong><span>Microsoft, in progress</span></li>
-      <li><strong>B.Sc. Surveying Engineering</strong><span>Sudan University of Science and Technology</span></li>
-      <li><strong>Data Science Professional Certificate</strong><span>IBM</span></li>
-      <li><strong>Geographic Information Systems</strong><span>UC Davis</span></li>
-    </ul>
-  </section>
-</main>
-
-<footer id="contact">
-  <div class="title-block">
-    <div><span class="cap">Drawing title</span><div class="big">Let's work together</div></div>
-    <div><span class="cap">Surveyed by</span>A. Hamad, PMP</div>
-    <div><span class="cap">Datum</span><span class="mono">WGS 84</span></div>
-    <div class="row2">
-      <span><span class="cap">Email</span><a href="mailto:wadaln3ma@gmail.com">wadaln3ma@gmail.com</a></span>
-      <span><span class="cap">LinkedIn</span><a href="https://www.linkedin.com/in/wadaln3ma">in/wadaln3ma</a></span>
-      <span><span class="cap">Code</span><a href="https://github.com/wadaln3ma">github.com/wadaln3ma</a></span>
-      <span><span class="cap">X</span><a href="https://x.com/AAlniema">@AAlniema</a></span>
-      <span><span class="cap">Based in</span>Riyadh, Saudi Arabia</span>
-    </div>
-  </div>
-  <p class="fine">Contours in the header are generated live in your browser. Move across them to read coordinates and elevation.</p>
-</footer>
+<style>
+#contact{background:#e79a5b;color:#2a1530}
+#contact a{color:#2a1530;font-weight:600}
+.tb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);border:3px solid #2a1530}
+.tb>div{padding:18px 20px;border:1px solid #2a1530}.tb small{display:block;font-size:14px}.tb b{font-size:20px;line-height:1.3;display:block}.tb a{display:block;padding:7px 0;overflow-wrap:anywhere}
+.tb .t{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+@media(max-width:860px){.tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb .t{grid-column:1/-1;grid-row:auto}}
+</style>
+<footer class="band" id="contact"><div class="in"><div class="tb">
+<div class="t"><h2>Got ground to measure or a map to build?</h2><div><a href="mailto:wadaln3ma@gmail.com">wadaln3ma@gmail.com</a><a href="https://www.linkedin.com/in/wadaln3ma">linkedin.com/in/wadaln3ma</a><a href="https://github.com/wadaln3ma">github.com/wadaln3ma</a></div></div>
+<div><small>Surveyed by</small><b id="by">Waiting for you</b></div><div><small>Precision</small><b class="mono" id="pr">—</b></div>
+<div><small>Drawn by</small><b>A. Hamad, PMP</b></div><div><small>Based in</small><b>Riyadh, Saudi Arabia</b></div>
+</div></div></footer>
 
 <script>
-/* ===== Projects: edit this list as each one ships ===== */
-const PROJECTS = [
-  { name:"TerraTrack", status:"In progress",
-    desc:"Real-time vehicle and asset tracking dashboard. Simulated fleets stream positions over SignalR, and the map shows live routes, geofence alerts and trip history.",
-    stack:"ASP.NET Core, SignalR, EF Core with NetTopologySuite, PostGIS, MapLibre",
-    code:"", demo:"" },
-  { name:"Riyadh Green Pulse", status:"In progress",
-    desc:"Tracks how Riyadh's vegetation and surface temperature have changed since 2017, using Sentinel-2 NDVI and Landsat thermal bands, with a year-by-year comparison map.",
-    stack:"Python, rasterio, STAC, geopandas, React, MapLibre",
-    code:"", demo:"" },
-  { name:"Traverse", status:"In progress",
-    desc:"Surveying calculator that works offline in the field: traverse adjustment (Bowditch and least squares), COGO, area computation and coordinate transformations.",
-    stack:"TypeScript, React, PWA, proj4js",
-    code:"", demo:"" },
-  { name:"SiteScout", status:"In progress",
-    desc:"Site-selection tool that scores locations by weighted criteria such as population, road access and nearby competitors, using OpenStreetMap and WorldPop data.",
-    stack:"Blazor, ASP.NET Core, PostGIS, OpenStreetMap, WorldPop",
-    code:"", demo:"" },
-  { name:"Surveying Manager", status:"Live",
-    desc:"Web app for managing survey jobs, crews and field observations.",
-    stack:"React, Node.js",
-    code:"https://github.com/wadaln3ma/Surveying-Manager", demo:"" },
-  { name:"ADS-B Flight Watch", status:"Live",
-    desc:"Monitors aircraft ADS-B feeds and sends alerts when flights enter a defined area.",
-    stack:"Python",
-    code:"https://github.com/wadaln3ma/plane-notify", demo:"" }
-];
-(function renderProjects(){
-  const ul=document.getElementById("project-list");
-  ul.innerHTML=PROJECTS.map(p=>{
-    const links=[p.demo&&`<a href="${p.demo}">Live demo</a>`,p.code&&`<a href="${p.code}">Code</a>`].filter(Boolean).join("");
-    return `<li class="project">
-      <h3>${p.name}</h3>
-      <p class="desc">${p.desc}</p>
-      <p class="stack">${p.stack}</p>
-      <div class="side"><span class="status ${p.status==="Live"?"live":""}">${p.status}</span>${links?`<div class="links">${links}</div>`:""}</div>
-    </li>`;}).join("");
-})();
+const PROJECTS=[ // station 1 is the last sight: the loop closes on the instrument itself
+ {n:"This instrument",s:"Working, above",d:"A closed traverse with a working telescope, instrument noise, angle balancing and a Bowditch adjustment, the same maths as Traverse. Your own aim supplies the errors.",t:"JavaScript, Canvas, SVG. No libraries.",l:[["Run it again","#top"]]},
+ {n:"Traverse",s:"Live, works offline",d:"A surveying calculator for the field that runs in any phone browser. It closes and adjusts traverses by compass, transit or least squares, with error ellipses and residuals, and also covers COGO, parcel areas and Saudi and German coordinate systems. While testing it against PROJ I found the published KSA-GRF17 parameters were wrong by about 300 m.",t:"TypeScript, React, proj4js, Vitest, GitHub Actions",l:[["Open the app","https://wadaln3ma.github.io/traverse/"],["Code","https://github.com/wadaln3ma/traverse"]]},
+ {n:"Phone Share",s:"Released on PyPI",d:"Turns an Android phone into a private web server, so an iPhone can browse, stream and download everything on it over Wi-Fi. One Python file with no dependencies, and tests that run on Linux and macOS at every push.",t:"Python, Termux, GitHub Actions",l:[["PyPI","https://pypi.org/project/phone-share/"],["Code","https://github.com/wadaln3ma/Phone-Share"]]},
+ {n:"Surveying Manager",s:"Code published",d:"A web app for running survey jobs: the people, their tasks and the points they observe, behind a documented and tested API.",t:"React, Node.js, Swagger",l:[["Code","https://github.com/wadaln3ma/Surveying-Manager"]]},
+ {n:"LinguaPath",s:"In closed testing on Google Play",d:"A language-learning and exam-preparation app. It began as the tool I made to study German, and is growing into a platform for other languages.",t:"React Native, Expo",l:[]}];
+const CV=[["Experience",[["Alqotr, Riyadh","Surveying Engineer, June 2024 to present"],["Brooj Al-Omran Consulting Engineering, Makkah","Surveying Engineer"],["Al-Jammar International Contracting, Al-Ahsa","Surveying Engineer"],["Sudan Survey Authority","Surveyor"]]],
+["Credentials",[["Project Management Professional (PMP)","Project Management Institute"],["Registered Surveying Engineer","Saudi Council of Engineers"],["B.Sc. Surveying Engineering","Sudan University of Science and Technology"],["Data Science Professional Certificate","IBM"],[".NET Full-Stack Developer","Microsoft, in progress"]]],
+["On the ground",[["Measure","GNSS and RTK, total stations, UAV photogrammetry"],["Process","Trimble Business Center, Civil 3D, Metashape"],["Read from space","Sentinel-2, Landsat, spectral indices, change detection"]]],
+["On the screen",[["Map","ArcGIS Pro, QGIS, PostGIS, GeoServer, GDAL"],["Build","C#, ASP.NET Core, Python, TypeScript, React, MapLibre"],["Speak","Arabic, English, and German in progress"]]]];
+{
+const $=i=>document.getElementById(i),RHO=206264.806,N=5;
+const T=[[1000,1000],[1128,1096],[1296,1042],[1262,884],[1088,862]]; // invented site, E N
+const az=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1]),dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),norm=a=>(a%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+const TRUE=T.map((p,i)=>({angle:norm(az(p,T[(i+1)%N])-az(p,T[(i+N-1)%N])),dist:dist(p,T[(i+1)%N])})),BACK=az(T[0],T[N-1]);
 
-/* ===== Contour map: value-noise terrain + marching squares ===== */
-(function(){
-  const cv=document.getElementById("topo"), ctx=cv.getContext("2d");
-  const hero=cv.parentElement, cross=document.getElementById("cross");
-  const latEl=document.getElementById("lat"), lonEl=document.getElementById("lon"), elEl=document.getElementById("elev");
-  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CS=9, ZMIN=580, ZMAX=780, STEP=5, INDEX=25;
-  const BBOX={n:24.86,s:24.58,w:46.52,e:46.86};
-  let W,H,cols,rows,F,anim;
+function adjust(start, backAzimuth, obs) {
+  const n = obs.length, sum = (xs) => xs.reduce((a, b) => a + b, 0);
+  // Angles right round a clockwise loop must total (n + 2) x 180 degrees.
+  const angular = sum(obs.map(o => o.angle)) - (n + 2) * Math.PI;
 
-  function hash(x,y){let h=Math.imul(x,374761393)+Math.imul(y,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295}
-  const sm=t=>t*t*(3-2*t);
-  function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=sm(x-xi),yf=sm(y-yi);
-    const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);
-    return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}
-  function fbm(x,y){let s=0,a=.5,f=1;for(let o=0;o<5;o++){s+=a*vnoise(x*f+11,y*f+7);a*=.5;f*=2.03}return s}
+  const run = (correction) => {
+    let back = backAzimuth;
+    return obs.map(o => {
+      const a = back + o.angle + correction;
+      back = a + Math.PI;
+      return { dE: o.dist * Math.sin(a), dN: o.dist * Math.cos(a), dist: o.dist };
+    });
+  };
+  const walk = (legs) => legs.reduce((pts, l) => {
+    const [e, n] = pts[pts.length - 1];
+    return [...pts, [e + l.dE, n + l.dN]];
+  }, [start]);
 
-  function build(){
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    W=hero.clientWidth;H=hero.clientHeight;
-    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    cols=Math.ceil(W/CS)+1;rows=Math.ceil(H/CS)+1;F=new Float32Array(cols*rows);
-    const scale=Math.max(W,H)/3.2;let lo=1e9,hi=-1e9;
-    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-      const x=i*CS,y=j*CS;
-      const v=fbm(x/scale,y/scale)+0.35*(x/W)-0.15*(y/H);
-      F[j*cols+i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
-    for(let k=0;k<F.length;k++)F[k]=ZMIN+(F[k]-lo)/(hi-lo)*(ZMAX-ZMIN);
-  }
+  const raw = walk(run(0));              // straight from the field book
+  const legs = run(-angular / n);        // share the angular error equally
+  const length = sum(legs.map(l => l.dist));
+  const mE = sum(legs.map(l => l.dE)), mN = sum(legs.map(l => l.dN));
+  // Bowditch: each leg takes a share of the gap in proportion to its length.
+  const adjusted = walk(legs.map(l => ({
+    dE: l.dE - mE * l.dist / length,
+    dN: l.dN - mN * l.dist / length
+  })));
+  const linear = Math.hypot(mE, mN);
+  return { angular, linear, length, precision: length / linear, raw, adjusted };
+}
+window.traverse={adjust,TRUE,T,BACK};
 
-  function drawLevel(z){
-    const idx=z%INDEX===0;
-    ctx.strokeStyle=idx?"rgba(232,196,138,.55)":"rgba(70,125,135,.55)";
-    ctx.lineWidth=idx?1.4:0.8;ctx.beginPath();
-    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
-      const a=F[j*cols+i],b=F[j*cols+i+1],c=F[(j+1)*cols+i+1],d=F[(j+1)*cols+i];
-      const k=(a>z?8:0)|(b>z?4:0)|(c>z?2:0)|(d>z?1:0);
-      if(k===0||k===15)continue;
-      const x=i*CS,y=j*CS;
-      const T=[x+CS*(z-a)/(b-a),y], R=[x+CS,y+CS*(z-b)/(c-b)], B=[x+CS*(z-d)/(c-d),y+CS], L=[x,y+CS*(z-a)/(d-a)];
-      const seg=(p,q)=>{ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])};
-      switch(k){case 1:case 14:seg(L,B);break;case 2:case 13:seg(B,R);break;case 3:case 12:seg(L,R);break;
-        case 4:case 11:seg(T,R);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(L,T);break;
-        case 5:seg(L,T);seg(B,R);break;case 10:seg(T,R);seg(L,B);break}
-    }
-    ctx.stroke();
-  }
+$('list').innerHTML=[1,2,3,4,0].map(i=>{const p=PROJECTS[i];return `<li class="st" id="p${i+1}"><svg viewBox="0 0 92 92" aria-hidden="true"><path d="M46 6 86 78H6z" fill="none" stroke="#ff9468" stroke-width="4"/><text x="46" y="67" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">${i+1}</text></svg><div><h3>${p.n}</h3><p>${p.d}</p></div><div class="side"><b>${p.s}</b><span>${p.t}</span>${p.l.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div></li>`}).join('');
+$('cv').innerHTML=CV.map(c=>`<div><h3>${c[0]}</h3><ul>${c[1].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div>`).join('');
+$('code').textContent=adjust.toString();
+$('poles').innerHTML=[[90,668,1],[300,700,1.3],[640,690,1.1],[760,655,.8],[1330,690,1.2]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-1.6-64h3.2V0h-3.2z" fill="#fff"/><path d="M-1.6-52h3.2v12h-3.2zM-1.6-28h3.2v12h-3.2z" fill="#ff4a26"/><circle cy="-70" r="7" fill="#ff4a26"/><circle cy="-70" r="3.4" fill="#ffe9c9"/></g>`).join('');
 
-  function render(animate){
-    cancelAnimationFrame(anim);ctx.clearRect(0,0,W,H);
-    const levels=[];for(let z=ZMIN+STEP;z<ZMAX;z+=STEP)levels.push(z);
-    if(!animate){levels.forEach(drawLevel);return}
-    let n=0;const t0=performance.now(),dur=1600;
-    (function tick(t){const target=Math.min(levels.length,Math.ceil((t-t0)/dur*levels.length));
-      while(n<target)drawLevel(levels[n++]);if(n<levels.length)anim=requestAnimationFrame(tick)})(t0);
-  }
+const dms=(r,sign)=>{let s=Math.round(Math.abs(r)*RHO);const d=Math.floor(s/3600),m=Math.floor(s%3600/60);s%=60;const p=x=>String(x).padStart(2,'0');return (sign?(r<0?'−':'+'):'')+(d||!sign?`${d}°${p(m)}′${p(s)}″`:m?`${m}′${p(s)}″`:`${s}″`)};
+const ratio=p=>'1:'+(p>=1e6?'1,000,000+':Math.round(p>=10000?Math.round(p/100)*100:Math.round(p/10)*10).toLocaleString('en-US'));
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  function sample(x,y){
-    const gx=Math.min(cols-1.001,Math.max(0,x/CS)),gy=Math.min(rows-1.001,Math.max(0,y/CS));
-    const i=Math.floor(gx),j=Math.floor(gy),fx=gx-i,fy=gy-j;
-    const a=F[j*cols+i],b=F[j*cols+i+1],c=F[(j+1)*cols+i],d=F[(j+1)*cols+i+1];
-    return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy}
+/* Telescope: field of view 1°30′, so 340 units across means 15.9″ per unit */
+const U=5400/340,START=[[-74,38],[82,-30],[-58,-52],[90,44],[-86,20]];
+let obs=[],ax=START[0][0],ay=START[0][1],done=false,view='obs',sample=true;
+const c=$('eye'),g=c.getContext('2d');
+const h=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
+const ridge=(x,s,w)=>{const i=Math.floor(x/w),f=x/w-i,t=f*f*(3-2*f);return h(i,s)*(1-t)+h(i+1,s)*t};
+function eye(){
+  const k=c.width/340,s=obs.length%N,d=TRUE[s].dist;
+  g.setTransform(k,0,0,k,0,0);
+  const sky=g.createLinearGradient(0,0,0,220);sky.addColorStop(0,'#c8576b');sky.addColorStop(1,'#f7b074');
+  g.fillStyle=sky;g.fillRect(0,0,340,340);
+  g.translate(170-ax,170-ay); // world moves, crosshair stays
+  const layer=(col,base,amp,w,seed)=>{g.fillStyle=col;g.beginPath();g.moveTo(-400,600);for(let x=-400;x<=400;x+=5)g.lineTo(x,base-amp*Math.min(.72,ridge(x+900,seed+s*7,w)));g.lineTo(400,600);g.fill()};
+  layer('#c9656a',10,130,120,1);layer('#96415c',44,110,70,2);
+  g.fillStyle='#7a3050';for(let i=0;i<14;i++){const x=-390+i*60+h(i,s)*30;g.fillRect(x,30+h(i,s+3)*20,3+h(i,s+5)*7,60)}
+  layer('#e0955a',84,22,150,3);layer('#b9683f',112,16,60,4);
+  g.fillStyle='#8f4a3a';for(let i=0;i<26;i++){g.beginPath();g.ellipse(-380+i*31,130+h(i,s+9)*90,4+h(i,8)*12,2+h(i,6)*4,0,0,7);g.fill()}
+  const m=RHO/d/U; // one metre at this distance, in view units
+  const pw=.028*m;
+  g.fillStyle='#5f2b3c';g.beginPath();g.ellipse(34,1.5*m,48,4,0,0,7);g.fill();
+  for(let i=0;i<8;i++){g.fillStyle=i%2?'#e8401c':'#fff';g.fillRect(-pw/2,.1*m+i*.18*m,pw,.18*m)}
+  const w=.14*m;g.fillStyle='#ffd23c';g.fillRect(-w,-w,2*w,2*w);
+  g.fillStyle='#23101f';for(const q of[[0,-1],[1,0],[0,1],[-1,0]]){g.beginPath();g.moveTo(q[0]*w*.45,q[1]*w*.45);g.lineTo(q[0]*w-q[1]*w*.28,q[1]*w+q[0]*w*.28);g.lineTo(q[0]*w+q[1]*w*.28,q[1]*w-q[0]*w*.28);g.fill()}
+  g.beginPath();g.arc(0,0,w*.56,0,7);g.fill();g.fillStyle='#bfe0e6';g.beginPath();g.arc(0,0,w*.44,0,7);g.fill();
+  g.strokeStyle='#4b7d8c';g.lineWidth=.7;g.beginPath();for(const a of[-1.57,.52,2.62]){g.moveTo(0,0);g.lineTo(Math.cos(a)*w*.44,Math.sin(a)*w*.44)}g.stroke();
+  g.setTransform(k,0,0,k,0,0);
+  g.strokeStyle='#14060f';g.lineWidth=1.1;g.beginPath();g.moveTo(170,0);g.lineTo(170,340);g.moveTo(170,170);g.lineTo(340,170);g.moveTo(0,168.4);g.lineTo(120,168.4);g.moveTo(0,171.6);g.lineTo(120,171.6);g.moveTo(120,170);g.lineTo(170,170);g.moveTo(152,108);g.lineTo(188,108);g.moveTo(152,232);g.lineTo(188,232);g.stroke();
+  const v=g.createRadialGradient(170,170,130,170,170,172);v.addColorStop(0,'#14060f00');v.addColorStop(1,'#14060fcc');g.fillStyle=v;g.fillRect(0,0,340,340);
+  if(!done){const i=obs.length;$('k1').textContent='Sight';$('k2').textContent='HR';$('k3').textContent='HD';$('v1').textContent=`${i+1} of 5`;$('v2').textContent=dms(norm(TRUE[i].angle+ax*U/RHO));$('v3').textContent='—'}
+}
+const ro=new ResizeObserver(()=>{const w=c.clientWidth*Math.min(devicePixelRatio||1,2);if(w){c.width=c.height=w;eye()}});ro.observe(c);
 
-  hero.addEventListener("pointermove",e=>{
-    const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    cross.style.left=x+"px";cross.style.top=y+"px";
-    latEl.textContent=(BBOX.n-(y/H)*(BBOX.n-BBOX.s)).toFixed(5)+"°";
-    lonEl.textContent=(BBOX.w+(x/W)*(BBOX.e-BBOX.w)).toFixed(5)+"°";
-    elEl.textContent=Math.round(sample(x,y));
-  });
+const clamp=v=>Math.max(-165,Math.min(165,v));
+const move=(x,y)=>{if(done||busy)return;ax=clamp(ax+x);ay=clamp(ay+y);eye();keep()};
+let busy=false,drag=null;
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch{}};
+c.onpointermove=e=>{if(!drag)return;const q=.55*340/c.clientWidth;move(-(e.clientX-drag[0])*q,-(e.clientY-drag[1])*q);drag=[e.clientX,e.clientY]};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+c.onkeydown=e=>{const s=e.shiftKey?6:1,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();move(...m)}else if(e.key==='Enter'){e.preventDefault();shoot()}};
+for(const[id,x,y]of[['L',-1,0],['R',1,0],['U',0,-1],['D',0,1]]){let t;const b=$(id),stop=()=>clearInterval(t);b.onpointerdown=()=>{stop();t=setInterval(()=>move(x,y),70)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>move(x*.5,y*.5);b.oncontextmenu=e=>e.preventDefault()}
 
-  build();render(!reduce);
-  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();render(false)},150)});
-})();
+const projectOf=i=>(i+1)%N;
+function say(html){$('msg').innerHTML=html}
+function shoot(){
+  if(busy)return;
+  if(done){$('sheet').scrollIntoView();return}
+  const i=obs.length,half=.14*RHO/TRUE[i].dist/U;
+  if(Math.abs(ax)>half||Math.abs(ay)>half){say('No return signal. The beam missed the prism, so move closer to its centre.');return}
+  const d=TRUE[i].dist,o={angle:Math.round(norm(TRUE[i].angle+ax*U/RHO)*RHO)/RHO,dist:Math.round((d+gauss()*(.002+2e-6*d))*1000)/1000};
+  const off=Math.abs(Math.round(ax*U));
+  $('v2').textContent=dms(o.angle);$('v3').textContent=o.dist.toFixed(3)+' m';
+  const p=projectOf(i),how=`${off}″ off centre. `;
+  say(how+`Station ${p+1}: <a href="#p${p+1}">${PROJECTS[p].n}</a>`);
+  busy=true;
+  setTimeout(()=>{
+    obs.push(o);mini();
+    if(obs.length===N){done=true;busy=false;finish(true);keep();return}
+    const to=START[obs.length],from=[to[0]>0?165:-165,to[1]],t0=performance.now();
+    const step=t=>{const f=still?1:Math.min(1,(t-t0)/420),q=1-(1-f)**3;ax=from[0]+(to[0]-from[0])*q;ay=to[1];eye();if(f<1)requestAnimationFrame(step);else{busy=false;keep()}};step(t0);
+  },still?0:700);
+}
+$('shoot').onclick=shoot;
+
+/* Plan drawing */
+const bx=[985,1311,848,1110];
+const pt=(p,w,hh,m)=>{const k=Math.min((w-2*m)/(bx[1]-bx[0]),(hh-2*m)/(bx[3]-bx[2]));return[w/2+(p[0]-(bx[0]+bx[1])/2)*k,hh/2-(p[1]-(bx[2]+bx[3])/2)*k]};
+const path=a=>'M'+a.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L');
+function mini(){const P=T.map(p=>pt(p,92,88,9)),n=obs.length;$('mini').innerHTML=`<path d="${path(P)}z" fill="none" stroke="#1b2a1c" stroke-width="1" stroke-dasharray="2 3"/><path d="${path([...P,P[0]].slice(0,n+1))}" fill="none" stroke="#1b2a1c" stroke-width="2.6"/>`+P.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===n%N&&!done?5:3}" fill="${i<=n?'#1b2a1c':'#c9d8c2'}" stroke="#1b2a1c"/>`).join('')}
+let res,K=1,mix=0,raf;
+function plan(){
+  const big=(p,i)=>{const t=T[i%N];return[t[0]+(p[0]-t[0])*K,t[1]+(p[1]-t[1])*K]};
+  const A=res.raw.map(big),B=res.adjusted.map(big),S=A.map((p,i)=>pt([p[0]+(B[i][0]-p[0])*mix,p[1]+(B[i][1]-p[1])*mix],590,500,72)),G=T.map(p=>pt(p,590,500,72));
+  const e=S[N],gap=Math.hypot(e[0]-G[0][0],e[1]-G[0][1]),cx=295,cy=250;
+  const lab=[[0,0],[-8,-24],[-24,32],[-24,-18],[-10,40]];
+  $('plan').innerHTML=`<path d="${path(G)}z" fill="color-mix(in srgb,var(--sand) 24%,transparent)" stroke="var(--soft)" stroke-dasharray="3 6"/><path d="${path(S)}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>`+
+  (gap>6?`<path d="M${e}L${G[0]}" stroke="var(--hot)" stroke-width="6"/><circle cx="${e[0]}" cy="${e[1]}" r="8" fill="var(--hot)"/>`:'')+
+  S.slice(0,N).map((q,i)=>`<path d="M${q[0]} ${q[1]-13}l12 21h-24z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`+(i?`<text x="${q[0]+lab[i][0]}" y="${q[1]+lab[i][1]}" text-anchor="${i===2||i===3?'end':'middle'}">${PROJECTS[i].n}</text>`:`<text x="${Math.max(8,q[0]-40)}" y="${q[1]+(e[1]>q[1]+4?-34:40)}">Start</text>`)).join('')+
+  `<text x="8" y="492" style="fill:var(--soft);font-weight:400">${mix>.5?'After adjustment: the loop closes.':`Errors drawn ${K.toLocaleString('en-US')} times larger.`}</text><path d="M560 60V18m-8 14 8-14 8 14" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="560" y="80" text-anchor="middle">N</text>`;
+}
+function setView(v,anim){view=v;$('obs').setAttribute('aria-pressed',v==='obs');$('adj').setAttribute('aria-pressed',v==='adj');cancelAnimationFrame(raf);const a=mix,b=v==='adj'?1:0,t0=performance.now();const step=t=>{const f=anim&&!still?Math.min(1,(t-t0)/900):1;mix=a+(b-a)*(f*f*(3-2*f));plan();if(f<1)raf=requestAnimationFrame(step)};step(t0)}
+$('obs').onclick=()=>setView('obs',true);$('adj').onclick=()=>setView('adj',true);
+$('again').onclick=()=>{obs=[];done=false;[ax,ay]=START[0];$('shoot').textContent='Measure';say('Drag the view until the prism sits on the crosshair.');mini();eye();keep();$('top').scrollIntoView()};
+
+function sheet(data){
+  res=adjust(T[0],BACK,data);
+  let mx=0;res.raw.forEach((p,i)=>mx=Math.max(mx,dist(p,T[i%N])));
+  const raw=38/mx,mag=10**Math.floor(Math.log10(raw));K=Math.min(5000,Math.max(1,(raw/mag>=5?5:raw/mag>=2?2:1)*mag));
+  $('f1').textContent=ratio(res.precision);$('f2').textContent=dms(res.angular,true);$('f3').textContent=res.linear<1?Math.round(res.linear*1000)+' mm':res.linear.toFixed(3)+' m';$('f4').textContent=res.length.toFixed(1)+' m';
+  $('rows').innerHTML=data.map((o,i)=>`<tr><td>${i+1}</td><td>${dms(o.angle)}</td><td>${dms(-res.angular/N,true)}</td><td>${o.dist.toFixed(3)}</td><td>${res.adjusted[i][0].toFixed(3)}</td><td>${res.adjusted[i][1].toFixed(3)}</td></tr>`).join('');
+  setView(view,false);
+}
+function finish(fresh){
+  sample=false;sheet(obs);mini();eye();
+  const okA=Math.abs(res.angular)*RHO<=67,okL=res.precision>=5000,ok=okA&&okL;
+  $('k1').textContent='Closed';$('k2').textContent='Angle';$('k3').textContent='Prec.';$('v1').textContent=ok?'Pass':'Re-observe';$('v2').textContent=dms(res.angular,true);$('v3').textContent=ratio(res.precision);
+  $('shoot').textContent='Results';
+  say(`You closed at ${ratio(res.precision)}. <a href="#sheet">See your survey sheet</a>`);
+  $('vh').textContent=ok?'Your survey passes':'Your survey needs another look';
+  $('verdict').textContent=ok?`You came back ${Math.round(res.linear*1000)} mm from where you started, inside the limits I set for this job: 67″ in angle and 1:5,000 in distance. Press Adjusted to share out what is left.`:`The limits for this job are 67″ in angle and 1:5,000 in distance, and ${!okA&&!okL?'both were missed':!okA?'the angles were missed':'the distance was missed'}. In the field this is where we set up again. Aim closer to the prism centre and it will pass.`;
+  $('by').textContent='You, just now';$('pr').textContent=ratio(res.precision);
+}
+/* Until the visitor finishes, the sheet shows a fixed worked example */
+const demo=()=>{sheet(TRUE.map((t,i)=>({angle:Math.round((t.angle*RHO)+[14,-9,21,-6,11][i])/RHO,dist:Math.round((t.dist+[.002,-.003,.001,.003,-.002][i])*1000)/1000})));
+ $('verdict').textContent='This is a sample run, so the sheet has something to show. Every measurement carries a small error, and after five of them the loop misses its own starting point. A surveyor finds out how far, decides whether that is acceptable, and shares out the rest. Finish your five sights and your numbers replace these.'};
+const hot=window.claude?.hot;
+function keep(){hot?.snapshot?.(()=>({obs,ax,ay,done}))}
+function start(s){if(s&&Array.isArray(s.obs)&&s.obs.length){obs=s.obs;done=!!s.done;ax=s.ax;ay=s.ay}demo();mini();if(done)finish();else eye()}
+hot?.ready?hot.ready(start):start();
+}
 </script>
 </body>
 </html>
